@@ -1,0 +1,491 @@
+{
+  "info": {
+    "_postman_id": "8af7aab9-ec66-4547-8e2e-1cf960ef1a6e",
+    "name": "for S3",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51607936",
+    "_collection_link": "https://go.postman.co/collection/51607936-8af7aab9-ec66-4547-8e2e-1cf960ef1a6e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "CreateToken",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Body matches string\", function () {\r",
+              "    pm.expect(pm.response.text()).to.include(\"token\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 200ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(900);\r",
+              "});\r",
+              "\r",
+              "let responseHelal = pm.response.json();\r",
+              "pm.environment.set( \"AuthToken\" , responseHelal.token );\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n\r\n    \"username\" : \"admin\",\r\n    \"password\" : \"password123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BaseURL}}/auth",
+          "host": [
+            "{{BaseURL}}"
+          ],
+          "path": [
+            "auth"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GetBookingIds",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 200ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(900);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response body contains bookingIds\") , function(){\r",
+              "\r",
+              "pm.expect(pm.response.text()).to.include(\"bookingid\");    \r",
+              "}\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BaseURL}}/booking",
+          "host": [
+            "{{BaseURL}}"
+          ],
+          "path": [
+            "booking"
+          ],
+          "query": [
+            {
+              "key": "firstname",
+              "value": "Abdo",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CreateBooking",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 200ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(900);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Booking ID is present\", function () {\r",
+              "    pm.expect(pm.response.text()).to.include(\"bookingid\");\r",
+              "    });\r",
+              "\r",
+              "    let responseId =pm.response.json();\r",
+              "    pm.environment.set(\"CreatedBookingId\" , responseId.bookingid);\r",
+              "\r",
+              "    let response = pm.response.json();\r",
+              "\r",
+              "pm.environment.set(\"CreatedBookingId\", response.bookingid);\r",
+              "pm.environment.set(\"BookingFirstname\", response.booking.firstname);\r",
+              "pm.environment.set(\"BookingLastname\", response.booking.lastname);\r",
+              "pm.environment.set(\"BookingTotalPrice\", response.booking.totalprice);\r",
+              "pm.environment.set(\"BookingDepositPaid\", response.booking.depositpaid);\r",
+              "pm.environment.set(\"BookingCheckin\", response.booking.bookingdates.checkin);\r",
+              "pm.environment.set(\"BookingCheckout\", response.booking.bookingdates.checkout);\r",
+              "pm.environment.set(\"BookingAdditionalNeeds\", response.booking.additionalneeds);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"firstname\" : \"Abdo\",\r\n    \"lastname\" : \"Reda\",\r\n    \"totalprice\" : 111,\r\n    \"depositpaid\" : true,\r\n    \"bookingdates\" : {\r\n        \"checkin\" : \"2018-01-01\",\r\n        \"checkout\" : \"2019-01-01\"\r\n    },\r\n    \"additionalneeds\" : \"Breakfast\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BaseURL}}/booking",
+          "host": [
+            "{{BaseURL}}"
+          ],
+          "path": [
+            "booking"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GetBooking",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response time is less than 900ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(900);",
+              "});",
+              "",
+              "",
+              "",
+              "let response = pm.response.json();",
+              "",
+              "pm.test(\"firstname matches created booking\", function () {",
+              "    pm.expect(response.firstname).to.eql(pm.environment.get(\"BookingFirstname\"));",
+              "});",
+              "",
+              "pm.test(\"lastname matches created booking\", function () {",
+              "    pm.expect(response.lastname).to.eql(pm.environment.get(\"BookingLastname\"));",
+              "});",
+              "",
+              "pm.test(\"totalprice matches created booking\", function () {",
+              "    pm.expect(response.totalprice).to.eql(Number(pm.environment.get(\"BookingTotalPrice\")));",
+              "});",
+              "",
+              "pm.test(\"depositpaid matches created booking\", function () {",
+              "    pm.expect(response.depositpaid).to.eql(pm.environment.get(\"BookingDepositPaid\") === \"true\" || pm.environment.get(\"BookingDepositPaid\") === true);",
+              "});",
+              "",
+              "pm.test(\"checkin date matches created booking\", function () {",
+              "    pm.expect(response.bookingdates.checkin).to.eql(pm.environment.get(\"BookingCheckin\"));",
+              "});",
+              "",
+              "pm.test(\"checkout date matches created booking\", function () {",
+              "    pm.expect(response.bookingdates.checkout).to.eql(pm.environment.get(\"BookingCheckout\"));",
+              "});",
+              "",
+              "pm.test(\"additionalneeds matches created booking\", function () {",
+              "    pm.expect(response.additionalneeds).to.eql(pm.environment.get(\"BookingAdditionalNeeds\"));",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BaseURL}}/booking/:id",
+          "host": [
+            "{{BaseURL}}"
+          ],
+          "path": [
+            "booking",
+            ":id"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "{{CreatedBookingId}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UpdateBooking",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "\r",
+              "pm.test(\"Response time is less than 200ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(900);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "token={{AuthToken}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"firstname\" : \"Helal\",\r\n    \"lastname\" : \"Updated\",\r\n    \"totalprice\" : 111,\r\n    \"depositpaid\" : true,\r\n    \"bookingdates\" : {\r\n        \"checkin\" : \"2018-01-01\",\r\n        \"checkout\" : \"2019-01-01\"\r\n    },\r\n    \"additionalneeds\" : \"Breakfast\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BaseURL}}/booking/:id",
+          "host": [
+            "{{BaseURL}}"
+          ],
+          "path": [
+            "booking",
+            ":id"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "{{CreatedBookingId}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PartialUpdateBooking",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "\r",
+              "pm.test(\"Response time is less than 200ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(900);\r",
+              "});\r",
+              "\r",
+              "\r",
+              "if (pm.response.code === 200) {\r",
+              "    let jsonData = pm.response.json();\r",
+              "\r",
+              "    pm.test(\"Booking details are updated correctly\", function () {\r",
+              "        pm.expect(jsonData.firstname).to.contain(\"Mahmoud\");\r",
+              "    });\r",
+              "\r",
+              "    pm.test(\"Booking details are updated correctly\", function () {\r",
+              "        pm.expect(jsonData.lastname).to.contain(\"Updated to S3\");\r",
+              "    });\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "token={{AuthToken}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"firstname\" : \"Mahmoud\",\r\n    \"lastname\" : \"Updated to S3\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BaseURL}}/booking/{{CreatedBookingId}}",
+          "host": [
+            "{{BaseURL}}"
+          ],
+          "path": [
+            "booking",
+            "{{CreatedBookingId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "\r",
+              "pm.test(\"Response time is less than 200ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(900);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Booking ID is present\", function () {\r",
+              "    pm.expect(pm.response.text()).to.include(\"bookingid\");\r",
+              "    });\r",
+              "\r",
+              "    let responseId =pm.response.json();\r",
+              "    pm.environment.set(\"BookingId\" , responseId.bookingid);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"firstname\" : \"Ali\",\r\n    \"lastname\" : \"Zahran\",\r\n    \"totalprice\" : 111,\r\n    \"depositpaid\" : true,\r\n    \"bookingdates\" : {\r\n        \"checkin\" : \"2018-01-01\",\r\n        \"checkout\" : \"2019-01-01\"\r\n    },\r\n    \"additionalneeds\" : \"Breakfast\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BaseURL}}/booking",
+          "host": [
+            "{{BaseURL}}"
+          ],
+          "path": [
+            "booking"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DeleteBooking",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is \" + pm.response.code, function () {\r",
+              "    pm.response.to.be.success;\r",
+              "});\r",
+              "\r",
+              "\r",
+              "pm.test(\"Response time is less than 200ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(900);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "token={{AuthToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{BaseURL}}/booking/{{CreatedBookingId}}",
+          "host": [
+            "{{BaseURL}}"
+          ],
+          "path": [
+            "booking",
+            "{{CreatedBookingId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
